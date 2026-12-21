@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+*.zip
+data/raw/
+data/cuad_data/
+*.pyc
