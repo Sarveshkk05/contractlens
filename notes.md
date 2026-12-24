@@ -4,6 +4,54 @@
 - Created folder layout: `data/raw`, `src`, `notebooks`, `tests`
 - Added `.gitignore` ignoring `data/raw/`, `.venv/`, `__pycache__/`, `*.zip`
 - Created empty `requirements.txt`
-- Still to do: none — `.venv` already exists with `requests`, `pytest`, `transformers` installed; import check passed (`imports OK`). Activation: `.\.venv\Scripts\Activate.ps1`
+- `.venv` already exists with `requests`, `pytest`, `transformers` installed; import check passed (`imports OK`). Activation: `.\.venv\Scripts\Activate.ps1`
+
+## Task 2: Download CUAD (done)
+- `src/data_prep.py`: `download_cuad(dest_dir)` using `requests` + `zipfile`, skips if zip exists, extracts to `data/raw/cuad_data`, returns that Path
+- Extracted files: `CUADv1.json`, `test.json`, `train_separate_questions.json`
+
+## Task 3: Load and describe structure (done)
+- `load_cuad(json_path)` added to `src/data_prep.py`
+- `inspect_cuad.py`: walks structure one level at a time
+- Results: 510 contracts, 1 paragraph/contract, 41 questions/paragraph
+- Empty-answer qa found: `"Notice Period To Terminate Renewal"` with `answers: []`, `is_impossible: true` (means clause absent)
+- test.json: 102 contracts, all titles also in CUADv1.json (102/102)
+- train_separate_questions.json: 408 contracts
+
+## Task 4: Invariant check (done)
+- `verify_invariant.py`: checks `context[answer_start:answer_start+len(text)] == text` for every answer
+- Result: 13,823 answers checked, 0 mismatches
+
+## Task 5: Statistics (done)
+- `task5_stats.py` results saved above in this file
+- Contract chars: min=645, median=33143.0, max=338211
+- Token len (30 contracts, Qwen/Qwen3-4B-Instruct-2507): min=244, median=5296.0, max=50005
+- 41 distinct categories extracted via regex (not hardcoded)
+- Empty-answer fraction: 14208/20910 = 0.6795 (~68%)
+
+## Task 6/7a: schema.py filled (done)
+- `src/schema.py`: `CATEGORIES` = 7 categories from Task 5 table (Governing Law, Anti-Assignment, Cap On Liability, License Grant, Audit Rights, Termination For Convenience, Renewal Term)
+- `RISK_RULES`: 7 entries with level + reason, matching design.md section 9
+- Verification: `7 7 True` (7 categories, 7 risk rules, key sets match)
+
+## T7b: chunk_offsets pure function (done)
+- `src/data_prep.py`: `chunk_offsets(token_offsets, chunk_size, overlap)` — converts per-token (char_start, char_end) to chunk (char_start, char_end) ranges
+- `tests/test_chunk_offsets.py`: TDD test with fake offsets `[(0,1),(2,3),(4,5),(6,7),(8,9),(10,11),(12,13)]`, chunk_size=4, overlap=2 → expects `[(0,7),(4,11),(8,13)]`
+- Test PASSES
+
+## T7c: chunk_contract tokenizer wrapper (done)
+- `src/data_prep.py`: `chunk_contract(text, tokenizer, chunk_size, overlap)` — requires fast tokenizer, calls `tokenizer(text, return_offsets_mapping=True)`, filters None offsets, delegates to `chunk_offsets`, slices text
+- Verified on real contract: `is_fast: True`, 54,290 chars → 13 chunks (chunk_size=1000, overlap=200)
+- `tests/test_chunk_contract_real.py`: PASSES
+
+## T7d: src/prompt.py (done)
+- `build_prompt(chunk, categories)` — formats system message + category list + contract chunk + output schema
+- `build_response(clauses)` — serializes `{"clauses": clauses}` to JSON with `ensure_ascii=False`
+- `tests/test_prompt.py`: 2 tests, both PASS (build_response output is always valid JSON)
+
+## T8: Colab notebook (done)
+- `notebooks/colab_inference.ipynb`: clones repo, `!pip install -q unsloth`, loads Qwen/Qwen3-4B-Instruct-2507 in 4-bit via `FastLanguageModel.from_pretrained(load_in_4bit=True)`, generates short reply with `TextStreamer`
+- Install cell: `!pip install -q unsloth` — avoids bitsandbytes/peft/triton version matching, works on free Colab T4
+- No training; inference only
 
 Open questions: none yet.

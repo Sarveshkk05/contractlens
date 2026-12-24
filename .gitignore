@@ -3,4 +3,6 @@ __pycache__/
 *.zip
 data/raw/
 data/cuad_data/
+data/processed/
+data/raw/
 *.pyc

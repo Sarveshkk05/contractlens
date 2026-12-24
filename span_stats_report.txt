@@ -1,0 +1,50 @@
+Span statistics across 510 contracts (chunk_size=1000, overlap=200):
+
+Governing Law:
+  contracts present: 437
+  total spans: 464
+  span token length: p95=83, max=183, >200tok=0
+  spans cut by a boundary (1000/200): 47
+  spans lost (fit inside no chunk whole): 0
+
+Anti-Assignment:
+  contracts present: 374
+  total spans: 654
+  span token length: p95=141, max=447, >200tok=10
+  spans cut by a boundary (1000/200): 84
+  spans lost (fit inside no chunk whole): 1
+
+Cap On Liability:
+  contracts present: 275
+  total spans: 672
+  span token length: p95=197, max=397, >200tok=30
+  spans cut by a boundary (1000/200): 137
+  spans lost (fit inside no chunk whole): 5
+
+License Grant:
+  contracts present: 255
+  total spans: 777
+  span token length: p95=204, max=532, >200tok=39
+  spans cut by a boundary (1000/200): 144
+  spans lost (fit inside no chunk whole): 9
+
+Audit Rights:
+  contracts present: 214
+  total spans: 643
+  span token length: p95=139, max=384, >200tok=13
+  spans cut by a boundary (1000/200): 91
+  spans lost (fit inside no chunk whole): 1
+
+Termination For Convenience:
+  contracts present: 183
+  total spans: 246
+  span token length: p95=133, max=410, >200tok=3
+  spans cut by a boundary (1000/200): 25
+  spans lost (fit inside no chunk whole): 1
+
+Renewal Term:
+  contracts present: 176
+  total spans: 210
+  span token length: p95=146, max=603, >200tok=5
+  spans cut by a boundary (1000/200): 29
+  spans lost (fit inside no chunk whole): 1
