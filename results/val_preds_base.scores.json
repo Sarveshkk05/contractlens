@@ -1,0 +1,179 @@
+{
+  "ALL": {
+    "empty_evidence_entries": 32,
+    "n_chunks": 200,
+    "json_validity": 0.99,
+    "invalid_reasons": {
+      "ok": 198,
+      "unknown clause type": 1,
+      "not valid JSON": 1
+    },
+    "type_prf": {
+      "Governing Law": {
+        "tp": 16,
+        "fp": 6,
+        "fn": 0,
+        "precision": 0.7272727272727273,
+        "recall": 1.0,
+        "f1": 0.8421052631578948
+      },
+      "Anti-Assignment": {
+        "tp": 10,
+        "fp": 8,
+        "fn": 6,
+        "precision": 0.5555555555555556,
+        "recall": 0.625,
+        "f1": 0.5882352941176471
+      },
+      "Cap On Liability": {
+        "tp": 11,
+        "fp": 1,
+        "fn": 10,
+        "precision": 0.9166666666666666,
+        "recall": 0.5238095238095238,
+        "f1": 0.6666666666666667
+      },
+      "License Grant": {
+        "tp": 11,
+        "fp": 15,
+        "fn": 6,
+        "precision": 0.4230769230769231,
+        "recall": 0.6470588235294118,
+        "f1": 0.5116279069767442
+      },
+      "Audit Rights": {
+        "tp": 4,
+        "fp": 1,
+        "fn": 10,
+        "precision": 0.8,
+        "recall": 0.2857142857142857,
+        "f1": 0.4210526315789473
+      },
+      "Termination For Convenience": {
+        "tp": 6,
+        "fp": 9,
+        "fn": 3,
+        "precision": 0.4,
+        "recall": 0.6666666666666666,
+        "f1": 0.5
+      },
+      "Renewal Term": {
+        "tp": 3,
+        "fp": 2,
+        "fn": 1,
+        "precision": 0.6,
+        "recall": 0.75,
+        "f1": 0.6666666666666665
+      },
+      "MICRO": {
+        "tp": 61,
+        "fp": 42,
+        "fn": 36,
+        "precision": 0.5922330097087378,
+        "recall": 0.6288659793814433,
+        "f1": 0.61
+      }
+    },
+    "evidence_n": 66,
+    "evidence_exact": 0.3333333333333333,
+    "evidence_token_f1": 0.7424649030921647,
+    "hallucination": {
+      "rate": 0.14678899082568808,
+      "bad": 16,
+      "total": 109
+    },
+    "false_positive": {
+      "rate": 0.096,
+      "fp": 12,
+      "n_empty": 125
+    }
+  },
+  "NO CUT SPAN": {
+    "empty_evidence_entries": 21,
+    "n_chunks": 176,
+    "json_validity": 0.9943181818181818,
+    "invalid_reasons": {
+      "ok": 175,
+      "unknown clause type": 1
+    },
+    "type_prf": {
+      "Governing Law": {
+        "tp": 15,
+        "fp": 6,
+        "fn": 0,
+        "precision": 0.7142857142857143,
+        "recall": 1.0,
+        "f1": 0.8333333333333333
+      },
+      "Anti-Assignment": {
+        "tp": 8,
+        "fp": 3,
+        "fn": 5,
+        "precision": 0.7272727272727273,
+        "recall": 0.6153846153846154,
+        "f1": 0.6666666666666667
+      },
+      "Cap On Liability": {
+        "tp": 6,
+        "fp": 1,
+        "fn": 6,
+        "precision": 0.8571428571428571,
+        "recall": 0.5,
+        "f1": 0.631578947368421
+      },
+      "License Grant": {
+        "tp": 8,
+        "fp": 11,
+        "fn": 5,
+        "precision": 0.42105263157894735,
+        "recall": 0.6153846153846154,
+        "f1": 0.5
+      },
+      "Audit Rights": {
+        "tp": 3,
+        "fp": 1,
+        "fn": 8,
+        "precision": 0.75,
+        "recall": 0.2727272727272727,
+        "f1": 0.39999999999999997
+      },
+      "Termination For Convenience": {
+        "tp": 4,
+        "fp": 7,
+        "fn": 3,
+        "precision": 0.36363636363636365,
+        "recall": 0.5714285714285714,
+        "f1": 0.4444444444444444
+      },
+      "Renewal Term": {
+        "tp": 2,
+        "fp": 1,
+        "fn": 1,
+        "precision": 0.6666666666666666,
+        "recall": 0.6666666666666666,
+        "f1": 0.6666666666666666
+      },
+      "MICRO": {
+        "tp": 46,
+        "fp": 30,
+        "fn": 28,
+        "precision": 0.6052631578947368,
+        "recall": 0.6216216216216216,
+        "f1": 0.6133333333333333
+      }
+    },
+    "evidence_n": 47,
+    "evidence_exact": 0.40425531914893614,
+    "evidence_token_f1": 0.8098687123291918,
+    "hallucination": {
+      "rate": 0.08974358974358974,
+      "bad": 7,
+      "total": 78
+    },
+    "false_positive": {
+      "rate": 0.07627118644067797,
+      "fp": 9,
+      "n_empty": 118
+    }
+  }
+}

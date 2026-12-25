@@ -54,4 +54,42 @@
 - Install cell: `!pip install -q unsloth` — avoids bitsandbytes/peft/triton version matching, works on free Colab T4
 - No training; inference only
 
-Open questions: none yet.
+## Baseline (Qwen3-4B-Instruct-2507, zero-shot) - Dec 25
+
+Setup: fixed 200-chunk validation subset (seed 42; 75 positive, 125 empty).
+Headline subset = chunks without a cut span (176 chunks). Scores in results/.
+
+Scoring modes:
+- Strict: an entry with blank evidence counts as a predicted clause.
+- Lenient (primary baseline): blank-evidence entries are dropped before scoring.
+  Reason: blank evidence means "nothing found", so strict scoring penalises
+  the base model for a format quirk. 21 of 141 predicted clauses (all 200
+  chunks: 32 of 141) had blank evidence.
+
+Results, no-cut-span subset:
+| Metric | Strict | Lenient |
+| Micro precision / recall / F1 | 0.47 / 0.62 / 0.54 | 0.61 / 0.62 / 0.61 |
+| Non-verbatim evidence | 28 of 99 | 7 of 78 (9%) |
+| False positives on empty chunks | 9 of 118 | 9 of 118 |
+| Evidence exact / token F1 | 0.40 / 0.81 | 0.40 / 0.81 |
+| JSON validity | 0.994 | 0.994 |
+
+Findings:
+1. The base model already produces valid JSON (99%), so format validity is not
+   what fine-tuning needs to fix.
+2. Blank-evidence entries explained most of the apparent hallucination.
+   Of 48 flagged entries over all chunks: 32 blank, 5 formatting-only, 11 text
+   that diverges from the chunk (the 5 I inspected matched the chunk for 33-139
+   words, then changed, which looks like stitched or edited spans).
+3. Weak points: recall on Audit Rights (0.27) and Cap On Liability (0.50);
+   precision on License Grant (0.42) and Termination For Convenience (0.36);
+   exact evidence match only 0.40.
+4. Example false positive: a for-cause termination clause labelled as
+   Termination For Convenience.
+
+Caveats:
+- ~74 gold positives in the headline subset; some categories have 3-11.
+  Per-category scores are indicative only.
+- Validation subset was not used to tune anything.
+
+Bar to beat: lenient micro F1 0.61, non-verbatim evidence about 9%.

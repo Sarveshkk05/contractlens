@@ -5,4 +5,5 @@ data/raw/
 data/cuad_data/
 data/processed/
 data/raw/
+data/predictions/
 *.pyc

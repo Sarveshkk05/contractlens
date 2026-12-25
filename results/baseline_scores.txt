@@ -1,0 +1,61 @@
+
+JSON validity: 0.990  {'ok': 198, 'unknown clause type': 1, 'not valid JSON': 1}
+Governing Law                  P 0.64  R 1.00  F1 0.78  (tp 16 fp 9 fn 0)
+Anti-Assignment                P 0.48  R 0.62  F1 0.54  (tp 10 fp 11 fn 6)
+Cap On Liability               P 0.80  R 0.57  F1 0.67  (tp 12 fp 3 fn 9)
+License Grant                  P 0.37  R 0.65  F1 0.47  (tp 11 fp 19 fn 6)
+Audit Rights                   P 0.33  R 0.29  F1 0.31  (tp 4 fp 8 fn 10)
+Termination For Convenience    P 0.29  R 0.67  F1 0.40  (tp 6 fp 15 fn 3)
+Renewal Term                   P 0.27  R 0.75  F1 0.40  (tp 3 fp 8 fn 1)
+MICRO                          P 0.46  R 0.64  F1 0.53  (tp 62 fp 73 fn 35)
+Evidence (n=67): exact 0.33, token F1 0.73
+Hallucinated evidence: 48/141 = 0.340
+False positives on empty chunks: 12/125 = 0.096
+Empty-evidence entries: 32
+
+=== NO CUT SPAN: 176 chunks ===
+JSON validity: 0.994  {'ok': 175, 'unknown clause type': 1}
+Governing Law                  P 0.68  R 1.00  F1 0.81  (tp 15 fp 7 fn 0)
+Anti-Assignment                P 0.62  R 0.62  F1 0.62  (tp 8 fp 5 fn 5)
+Cap On Liability               P 0.67  R 0.50  F1 0.57  (tp 6 fp 3 fn 6)
+License Grant                  P 0.38  R 0.62  F1 0.47  (tp 8 fp 13 fn 5)
+Audit Rights                   P 0.38  R 0.27  F1 0.32  (tp 3 fp 5 fn 8)
+Termination For Convenience    P 0.25  R 0.57  F1 0.35  (tp 4 fp 12 fn 3)
+Renewal Term                   P 0.25  R 0.67  F1 0.36  (tp 2 fp 6 fn 1)
+MICRO                          P 0.47  R 0.62  F1 0.54  (tp 46 fp 51 fn 28)
+Evidence (n=47): exact 0.40, token F1 0.81
+Hallucinated evidence: 28/99 = 0.283
+False positives on empty chunks: 9/118 = 0.076
+Empty-evidence entries: 21
+
+C:\Users\ASUS\OneDrive\Documents\contractlens>.venv\Scripts\python -m src.score data\predictions\val_preds_base.jsonl --drop-empty
+
+=== ALL: 200 chunks ===
+JSON validity: 0.990  {'ok': 198, 'unknown clause type': 1, 'not valid JSON': 1}
+Governing Law                  P 0.73  R 1.00  F1 0.84  (tp 16 fp 6 fn 0)
+Anti-Assignment                P 0.56  R 0.62  F1 0.59  (tp 10 fp 8 fn 6)
+Cap On Liability               P 0.92  R 0.52  F1 0.67  (tp 11 fp 1 fn 10)
+License Grant                  P 0.42  R 0.65  F1 0.51  (tp 11 fp 15 fn 6)
+Audit Rights                   P 0.80  R 0.29  F1 0.42  (tp 4 fp 1 fn 10)
+Termination For Convenience    P 0.40  R 0.67  F1 0.50  (tp 6 fp 9 fn 3)
+Renewal Term                   P 0.60  R 0.75  F1 0.67  (tp 3 fp 2 fn 1)
+MICRO                          P 0.59  R 0.63  F1 0.61  (tp 61 fp 42 fn 36)
+Evidence (n=66): exact 0.33, token F1 0.74
+Hallucinated evidence: 16/109 = 0.147
+False positives on empty chunks: 12/125 = 0.096
+Empty-evidence entries: 32
+
+=== NO CUT SPAN: 176 chunks ===
+JSON validity: 0.994  {'ok': 175, 'unknown clause type': 1}
+Governing Law                  P 0.71  R 1.00  F1 0.83  (tp 15 fp 6 fn 0)
+Anti-Assignment                P 0.73  R 0.62  F1 0.67  (tp 8 fp 3 fn 5)
+Cap On Liability               P 0.86  R 0.50  F1 0.63  (tp 6 fp 1 fn 6)
+License Grant                  P 0.42  R 0.62  F1 0.50  (tp 8 fp 11 fn 5)
+Audit Rights                   P 0.75  R 0.27  F1 0.40  (tp 3 fp 1 fn 8)
+Termination For Convenience    P 0.36  R 0.57  F1 0.44  (tp 4 fp 7 fn 3)
+Renewal Term                   P 0.67  R 0.67  F1 0.67  (tp 2 fp 1 fn 1)
+MICRO                          P 0.61  R 0.62  F1 0.61  (tp 46 fp 30 fn 28)
+Evidence (n=47): exact 0.40, token F1 0.81
+Hallucinated evidence: 7/78 = 0.090
+False positives on empty chunks: 9/118 = 0.076
+Empty-evidence entries: 21
