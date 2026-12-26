@@ -93,3 +93,9 @@ Caveats:
 - Validation subset was not used to tune anything.
 
 Bar to beat: lenient micro F1 0.61, non-verbatim evidence about 9%.
+
+## Pre-scoring FT predictions (vs. baseline: lenient micro F1 0.61, non-verbatim ~9%, recall 0.62)
+- Lenient micro F1: Up by ~0.04–0.08 (better JSON/schema adherence and span alignment, tempered by 200-chunk variance).
+- Non-verbatim evidence: Below 9% (likely ~3–6% after SFT/LoRA on exact evidence spans).
+- Recall: Up slightly (more clauses recovered, though long/rare clauses can still cap it).
+- Biggest category gain: Termination For Convenience (or Audit Rights) if training data had enough positive examples; otherwise whichever high-support clause had the lowest baseline precision.

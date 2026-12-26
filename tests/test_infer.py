@@ -1,4 +1,5 @@
-from src.infer import locate, merge_clauses, apply_risk
+from src.infer import (locate, merge_clauses, apply_risk, repair_loop,
+                       parse_generation)
 from src.schema import RISK_RULES
 
 
@@ -33,3 +34,34 @@ def test_unlocated_duplicates_collapsed():
     cl = [{"type": "Governing Law", "evidence": "xyz"}]
     merged = merge_clauses([(0, "abc", cl), (5, "def", cl)])
     assert len(merged) == 1 and merged[0]["verified"] is False
+
+
+def test_repair_loop_keeps_complete_clauses():
+    text = ('{"clauses": [{"type": "A", "evidence": "x"}, '
+            '{"type": "A", "evidence": "abc' + "\\n" * 12)
+    assert repair_loop(text) == '{"clauses": [{"type": "A", "evidence": "x"}]}'
+
+
+def test_repair_loop_no_loop_returns_none():
+    assert repair_loop('{"clauses": []}') is None
+
+
+def test_parse_generation_ok():
+    text = '{"clauses": [{"type": "Governing Law", "evidence": "Delaware law"}]}'
+    clauses, status = parse_generation(text)
+    assert status == "ok"
+    assert clauses == [{"type": "Governing Law", "evidence": "Delaware law"}]
+
+
+def test_parse_generation_repaired():
+    text = ('{"clauses": [{"type": "Governing Law", "evidence": "Delaware law"}, '
+            '{"type": "Governing Law", "evidence": "abc' + "\\n" * 12)
+    clauses, status = parse_generation(text)
+    assert status == "repaired"
+    assert clauses == [{"type": "Governing Law", "evidence": "Delaware law"}]
+
+
+def test_parse_generation_invalid():
+    clauses, status = parse_generation("not json")
+    assert clauses is None
+    assert status == "invalid"

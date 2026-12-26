@@ -7,3 +7,4 @@ data/processed/
 data/raw/
 data/predictions/
 *.pyc
+models/

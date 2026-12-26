@@ -1,0 +1,54 @@
+
+===== invalid: 3 =====
+[not valid JSON] has_cut_span=False NmfSlfIInc_20200115_10-12GA_EX-10.5_11946987_EX-10
+   
+[not valid JSON] has_cut_span=True BNLFINANCIALCORP_03_30_2007-EX-10.8-OUTSOURCING AG
+   
+[not valid JSON] has_cut_span=False BEYONDCOMCORP_08_03_2000-EX-10.2-CO-HOSTING AGREEM
+   
+
+===== fp_in_empty_chunk: 13 =====
+[Cap On Liability] has_cut_span=False TcPipelinesLp_20160226_10-K_EX-99.12_9454048_EX-99
+   or any director, officer or employee of any of the foregoing, for any obligation of the Transporter arising under this Agreement or for any claim based on such obligation and that the sole recourse of Shipper under this Agreement is limited
+[License Grant] has_cut_span=True RaeSystemsInc_20001114_10-Q_EX-10.57_2631790_EX-10
+   NETTAXI hereby grants to              ----------------------------------------- SpinRecords.com  a non-exclusive, worldwide, nontransferable, revocable, royalty free  license to use the NETTAXI Brand Features as the same may be modified fro
+[Cap On Liability] has_cut_span=False VISIUMTECHNOLOGIES,INC_10_20_2004-EX-10.20-DISTRIB
+   In no event shall WLI be liable for loss or destruction of Power2Ship's data files for any reason.
+[License Grant] has_cut_span=False MACROGENICSINC_08_02_2013-EX-10-COLLABORATION AGRE
+   MacroGenics desires to grant to Green Cross, and Green Cross desires to receive, an exclusive license for all Indications for all pharmaceutical forms of MGAH22 for South Korea, upon the terms and conditions set forth in this Agreement.
+[Anti-Assignment] has_cut_span=True MACROGENICSINC_08_02_2013-EX-10-COLLABORATION AGRE
+   Neither Party may assign its rights and obligations under this Agreement without the prior written consent of the other Party, provided that either Party may assign its rights and obligations under this Agreement, without such consent from 
+[Cap On Liability] has_cut_span=False SUNTRONCORP_05_17_2006-EX-10.22-MAINTENANCE AGREEM
+   Notwithstanding the foregoing or any other provision of this Agreement to the contrary, the Agent acknowledges and agrees that the Investor's obligation to make Required Capital Contributions hereunder shall be limited to an aggregate amoun
+
+===== fp_in_positive_chunk: 6 =====
+[Cap On Liability] has_cut_span=False TcPipelinesLp_20160226_10-K_EX-99.12_9454048_EX-99
+   It is agreed that no personal liability whatsoever shall attach to, be imposed on or otherwise be incurred by any Partner, agent, management official or employee of the Transporter or any director, officer or employee of any of the foregoin
+[Anti-Assignment] has_cut_span=True BLACKSTONEGSOLONG-SHORTCREDITINCOMEFUND_05_11_2020
+   This Agreement shall be binding upon the parties hereto and their respective successors and assigns; provided that this Agreement may not be assigned, or otherwise transferred, in whole or in part, by either party without the prior written 
+[Cap On Liability] has_cut_span=False EUROPEANMICROHOLDINGSINC_03_06_1998-EX-10.6-DISTRI
+   It is the express intent and agreement of the parties that      neither will be liable to the other for damages, except as expressly set      forth in paragraphs 5.3 and 5.5(c), or otherwise by reason of the      expiration or termination o
+[Termination For Convenience] has_cut_span=True CardlyticsInc_20180112_S-1_EX-10.16_11002987_EX-10
+   Bank of America may terminate this Agreement, an Order and/or any Customization Schedule(s) for its convenience, without cause, at any
+[License Grant] has_cut_span=False WARNERCHILCOTTPLC_12_31_2003-EX-4.36-DEVELOPMENT A
+   then LEO, its Affiliates                   and partners shall have a royalty free license to such patents                   for the term of the patents;
+[Audit Rights] has_cut_span=True SPORTHALEYINC_09_29_1997-EX-10.2-10-ENDORSEMENT AG
+   The Professional or the Professional's          designated agent shall have the right to review any advertising,            promotion or publicity materials utilized by the company which            contain the Professional's Image on reason
+
+===== miss: 14 =====
+[Anti-Assignment] has_cut_span=False GRIDIRONBIONUTRIENTS,INC_02_05_2020-EX-10.3-SUPPLY
+   This Agreement may not be waived, amended or assigned without an agreed written and signed document, signed by both Parties.
+[License Grant] has_cut_span=False RevolutionMedicinesInc_20200117_S-1_EX-10.1_119484
+   Upon expiration of this Agreement, the licenses granted to Sanofi under Section 3.1 will become fully paid up, royalty free, perpetual and irrevocable.
+[License Grant] has_cut_span=False VISIUMTECHNOLOGIES,INC_10_20_2004-EX-10.20-DISTRIB
+   Power2Ship may use for purposes of this Agreement such trademarks and trade names as appear on the Products and on promotional materials therefore when received by Power2Ship from WLI.
+[Termination For Convenience] has_cut_span=True NmfSlfIInc_20200115_10-12GA_EX-10.5_11946987_EX-10
+   This Agreement shall be terminable (a) by the Licensor
+[Termination For Convenience] has_cut_span=False ANIXABIOSCIENCESINC_06_09_2020-EX-10.1-COLLABORATI
+   This Agreement may be terminated by Anixa, without cause, upon at least thirty (30) days written notice to OntoChem.
+[Audit Rights] has_cut_span=True FIBROGENINC_10_01_2014-EX-10.11-COLLABORATION AGRE
+   Such inspection and audit shall be conducted at Astellas' sole cost and expense in a manner so as to minimize disruption of FG's, or its subcontractor's or Sublicensee's, business operations. FG shall, within [ * ] after FG's receipt of wri
+
+===== not_verbatim: 1 =====
+[Audit Rights] has_cut_span=False LiquidmetalTechnologiesInc_20200205_8-K_EX-10.1_11
+   Upon reasonable prior notice to Eutectix, Eutectix will also provide Liquidmetal or its designee from time to time with reasonable access to Eutectix's facility and the facilities of its sub-suppliers and other subcontractors to permit Liqu

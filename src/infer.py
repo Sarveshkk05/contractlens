@@ -1,4 +1,38 @@
-from src.schema import RISK_RULES
+import json
+import re
+
+from src.schema import CATEGORIES, RISK_RULES
+from src.metrics import is_valid_output
+
+
+def repair_loop(text):
+    """Cut a whitespace loop and keep complete clauses. Returns text or None."""
+    m = re.search(r"(?:\\n){10,}", text)
+    if not m:
+        return None
+    head = text[:m.start()]
+    k = head.rfind("}")
+    if k == -1:
+        return '{"clauses": []}'
+    fixed = head[:k + 1] + "]}"
+    try:
+        json.loads(fixed)
+    except json.JSONDecodeError:
+        return None
+    return fixed
+
+
+def parse_generation(text):
+    """Return (clauses, status) with status in {'ok', 'repaired', 'invalid'}."""
+    ok, parsed, _ = is_valid_output(text, CATEGORIES)
+    if ok:
+        return parsed["clauses"], "ok"
+    fixed = repair_loop(text)
+    if fixed is not None:
+        ok, parsed, _ = is_valid_output(fixed, CATEGORIES)
+        if ok:
+            return parsed["clauses"], "repaired"
+    return None, "invalid"
 
 
 def locate(evidence, chunk_text, chunk_start):

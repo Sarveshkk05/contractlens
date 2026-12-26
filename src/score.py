@@ -74,6 +74,5 @@ if __name__ == "__main__":
                          ("NO CUT SPAN", [r for r in rows if not r["has_cut_span"]])]:
         out[name] = score(subset, contexts)
         show(name, out[name])
-    json.dump(out, open(path.with_suffix(".scores.json"), "w"), indent=2)
     suffix = ".lenient.scores.json" if DROP_EMPTY else ".scores.json"
     json.dump(out, open(path.with_suffix(suffix), "w"), indent=2)

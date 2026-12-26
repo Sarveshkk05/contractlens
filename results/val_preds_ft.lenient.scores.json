@@ -1,0 +1,178 @@
+{
+  "ALL": {
+    "empty_evidence_entries": 0,
+    "n_chunks": 200,
+    "json_validity": 0.985,
+    "invalid_reasons": {
+      "ok": 197,
+      "not valid JSON": 3
+    },
+    "type_prf": {
+      "Governing Law": {
+        "tp": 14,
+        "fp": 0,
+        "fn": 2,
+        "precision": 1.0,
+        "recall": 0.875,
+        "f1": 0.9333333333333333
+      },
+      "Anti-Assignment": {
+        "tp": 11,
+        "fp": 2,
+        "fn": 5,
+        "precision": 0.8461538461538461,
+        "recall": 0.6875,
+        "f1": 0.7586206896551724
+      },
+      "Cap On Liability": {
+        "tp": 17,
+        "fp": 5,
+        "fn": 4,
+        "precision": 0.7727272727272727,
+        "recall": 0.8095238095238095,
+        "f1": 0.7906976744186046
+      },
+      "License Grant": {
+        "tp": 13,
+        "fp": 6,
+        "fn": 4,
+        "precision": 0.6842105263157895,
+        "recall": 0.7647058823529411,
+        "f1": 0.7222222222222222
+      },
+      "Audit Rights": {
+        "tp": 13,
+        "fp": 3,
+        "fn": 1,
+        "precision": 0.8125,
+        "recall": 0.9285714285714286,
+        "f1": 0.8666666666666666
+      },
+      "Termination For Convenience": {
+        "tp": 6,
+        "fp": 2,
+        "fn": 3,
+        "precision": 0.75,
+        "recall": 0.6666666666666666,
+        "f1": 0.7058823529411765
+      },
+      "Renewal Term": {
+        "tp": 3,
+        "fp": 1,
+        "fn": 1,
+        "precision": 0.75,
+        "recall": 0.75,
+        "f1": 0.75
+      },
+      "MICRO": {
+        "tp": 77,
+        "fp": 19,
+        "fn": 20,
+        "precision": 0.8020833333333334,
+        "recall": 0.7938144329896907,
+        "f1": 0.7979274611398963
+      }
+    },
+    "evidence_n": 108,
+    "evidence_exact": 0.6574074074074074,
+    "evidence_token_f1": 0.8494141593724122,
+    "hallucination": {
+      "rate": 0.0078125,
+      "bad": 1,
+      "total": 128
+    },
+    "false_positive": {
+      "rate": 0.104,
+      "fp": 13,
+      "n_empty": 125
+    }
+  },
+  "NO CUT SPAN": {
+    "empty_evidence_entries": 0,
+    "n_chunks": 176,
+    "json_validity": 0.9886363636363636,
+    "invalid_reasons": {
+      "ok": 174,
+      "not valid JSON": 2
+    },
+    "type_prf": {
+      "Governing Law": {
+        "tp": 13,
+        "fp": 0,
+        "fn": 2,
+        "precision": 1.0,
+        "recall": 0.8666666666666667,
+        "f1": 0.9285714285714286
+      },
+      "Anti-Assignment": {
+        "tp": 8,
+        "fp": 0,
+        "fn": 5,
+        "precision": 1.0,
+        "recall": 0.6153846153846154,
+        "f1": 0.761904761904762
+      },
+      "Cap On Liability": {
+        "tp": 10,
+        "fp": 5,
+        "fn": 2,
+        "precision": 0.6666666666666666,
+        "recall": 0.8333333333333334,
+        "f1": 0.7407407407407408
+      },
+      "License Grant": {
+        "tp": 11,
+        "fp": 3,
+        "fn": 2,
+        "precision": 0.7857142857142857,
+        "recall": 0.8461538461538461,
+        "f1": 0.8148148148148148
+      },
+      "Audit Rights": {
+        "tp": 11,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.9166666666666666,
+        "recall": 1.0,
+        "f1": 0.9565217391304348
+      },
+      "Termination For Convenience": {
+        "tp": 5,
+        "fp": 1,
+        "fn": 2,
+        "precision": 0.8333333333333334,
+        "recall": 0.7142857142857143,
+        "f1": 0.7692307692307692
+      },
+      "Renewal Term": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.6666666666666666,
+        "f1": 0.8
+      },
+      "MICRO": {
+        "tp": 60,
+        "fp": 10,
+        "fn": 14,
+        "precision": 0.8571428571428571,
+        "recall": 0.8108108108108109,
+        "f1": 0.8333333333333334
+      }
+    },
+    "evidence_n": 82,
+    "evidence_exact": 0.6829268292682927,
+    "evidence_token_f1": 0.8661185637819389,
+    "hallucination": {
+      "rate": 0.010869565217391304,
+      "bad": 1,
+      "total": 92
+    },
+    "false_positive": {
+      "rate": 0.059322033898305086,
+      "fp": 7,
+      "n_empty": 118
+    }
+  }
+}
