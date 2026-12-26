@@ -1,5 +1,5 @@
 from src.infer import (locate, merge_clauses, apply_risk, repair_loop,
-                       parse_generation)
+                       parse_generation, analyze_contract)
 from src.schema import RISK_RULES
 
 
@@ -65,3 +65,24 @@ def test_parse_generation_invalid():
     clauses, status = parse_generation("not json")
     assert clauses is None
     assert status == "invalid"
+
+
+def test_analyze_contract_with_fake_chunking(monkeypatch):
+    monkeypatch.setattr(
+        "src.infer.chunk_contract",
+        lambda text, tokenizer, chunk_size, overlap: [(0, 20, "the cat sat on a mat")],
+    )
+
+    def generate_fn(rows):
+        return ['{"clauses": [{"type": "Governing Law", "evidence": "cat sat"}]}']
+
+    out = analyze_contract("ignored", object(), generate_fn)
+    assert out["n_chunks"] == 1
+    assert out["repaired_chunks"] == 0
+    assert out["invalid_chunks"] == 0
+    assert len(out["clauses"]) == 1
+    clause = out["clauses"][0]
+    assert clause["start"] == 4
+    assert clause["end"] == 11
+    assert clause["verified"] is True
+    assert "risk" in clause and "risk_reason" in clause

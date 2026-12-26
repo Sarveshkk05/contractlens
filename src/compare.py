@@ -1,14 +1,16 @@
 import json
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+P = sys.argv[1] if len(sys.argv) > 1 else "val"
 
 SUB = "NO CUT SPAN"
 FILES = {
-    "baseline (lenient)": "results/val_preds_base.lenient.scores.json",
-    "baseline (strict)": "results/val_preds_base.scores.json",
-    "fine-tuned (lenient)": "results/val_preds_ft.lenient.scores.json",
-    "fine-tuned (strict)": "results/val_preds_ft.scores.json",
+    "baseline (lenient)": f"results/{P}_preds_base.lenient.scores.json",
+    "baseline (strict)": f"results/{P}_preds_base.scores.json",
+    "fine-tuned (lenient)": f"results/{P}_preds_ft.lenient.scores.json",
+    "fine-tuned (strict)": f"results/{P}_preds_ft.scores.json",
 }
 res = {k: json.load(open(ROOT / p))[SUB] for k, p in FILES.items()}
 

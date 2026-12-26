@@ -1,7 +1,8 @@
 import json
 import re
-
-from src.schema import CATEGORIES, RISK_RULES
+from src.schema import RISK_RULES, CATEGORIES
+from src.prompt import build_prompt
+from src.data_prep import chunk_contract
 from src.metrics import is_valid_output
 
 
@@ -83,3 +84,22 @@ def apply_risk(clauses):
         rule = RISK_RULES[c["type"]]
         out.append({**c, "risk": rule["level"], "risk_reason": rule["reason"]})
     return out
+
+
+def analyze_contract(text, tokenizer, generate_fn, chunk_size=1000, overlap=200):
+    chunks = chunk_contract(text, tokenizer, chunk_size, overlap)  # (start, end, text)
+    rows = [{"prompt": build_prompt(t, CATEGORIES)} for _, _, t in chunks]
+    outs = []
+    for i in range(0, len(rows), 8):
+        outs.extend(generate_fn(rows[i:i + 8]))
+    per_chunk, repaired, invalid = [], 0, 0
+    for (start, end, chunk_text), g in zip(chunks, outs):
+        clauses, status = parse_generation(g)
+        if status == "invalid":
+            invalid += 1
+            continue
+        repaired += status == "repaired"
+        kept = [c for c in clauses if c["evidence"].strip()]
+        per_chunk.append((start, chunk_text, kept))
+    return {"clauses": apply_risk(merge_clauses(per_chunk)), "n_chunks": len(chunks),
+            "repaired_chunks": repaired, "invalid_chunks": invalid}
